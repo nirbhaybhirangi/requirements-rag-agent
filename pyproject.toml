@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "reqrag"
 version = "1.0.0"
 description = "Turn unstructured and scanned project documents into structured, traceable software requirements (OCR + RAG + LLM, with an offline rule-based mode)."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Nirbhay Bhirangi" }]
 requires-python = ">=3.11"
 keywords = ["requirements-engineering", "rag", "ocr", "llm", "iso-29148", "traceability"]
@@ -16,7 +17,6 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Topic :: Software Development",
     "Topic :: Text Processing",
@@ -34,6 +34,7 @@ dependencies = [
     "faiss-cpu>=1.8",
     "rapidfuzz>=3.6",
     "typer>=0.12",
+    "pillow>=10.0",
 ]
 
 [project.optional-dependencies]
