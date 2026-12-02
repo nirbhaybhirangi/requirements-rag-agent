@@ -7,6 +7,7 @@ from reqrag.ingest.ocr import (
     adaptive_threshold,
     denoise,
     deskew,
+    despeckle,
     estimate_skew,
     find_tesseract,
     preprocess,
@@ -68,7 +69,13 @@ def test_adaptive_threshold_copes_with_uneven_lighting(text_page_image):
 def test_steps_can_be_toggled(text_page_image):
     rotated = rotate(text_page_image, 3.0)
     full = preprocess(rotated, PreprocessConfig())
-    assert full.steps == ["grayscale", "denoise:nlmeans", "deskew:projection", "threshold:adaptive"]
+    assert full.steps == [
+        "grayscale",
+        "denoise:median",
+        "deskew:projection",
+        "threshold:adaptive",
+        "despeckle",
+    ]
     assert full.skew_angle is not None
 
     off = preprocess(rotated, PreprocessConfig.disabled())
@@ -86,6 +93,18 @@ def test_invalid_config_is_rejected():
         PreprocessConfig(deskew_method="hough")
     with pytest.raises(ValueError):
         PreprocessConfig(threshold_block_size=30)
+    with pytest.raises(ValueError):
+        PreprocessConfig(median_ksize=4)
+
+
+def test_despeckle_removes_dots_but_keeps_strokes():
+    page = np.full((60, 60), 255, np.uint8)
+    page[10, 10] = 0  # 1 px speck
+    page[20:22, 30:32] = 0  # 4 px speck
+    page[40:44, 5:55] = 0  # a 200 px stroke
+    cleaned = despeckle(page, max_area=12)
+    assert cleaned[10, 10] == 255 and cleaned[20, 30] == 255
+    assert (cleaned[40:44, 5:55] == 0).all()
 
 
 def test_words_to_text_rebuilds_lines_and_paragraphs():

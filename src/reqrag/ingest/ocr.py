@@ -3,9 +3,14 @@
 Preprocessing pipeline (every step can be switched off through :class:`PreprocessConfig`):
 
 1. grayscale       - drop colour, Tesseract only needs intensity
-2. denoise         - non-local means or a median filter to remove scanner speckle
+2. denoise         - median filter (default) or non-local means to remove scanner noise
 3. deskew          - estimate the page rotation and rotate it back to horizontal
 4. threshold       - adaptive (local) binarisation, robust to uneven lighting
+5. despeckle       - drop tiny connected components that thresholding turns into dots
+
+The defaults (median 5x5, threshold block 51 / C 25, despeckle <= 12 px) were chosen on a
+separately generated development scan, not on the evaluation sample, and assume pages
+rendered at about 300 DPI.
 
 Skew is estimated with one of two classic methods:
 
@@ -41,13 +46,17 @@ DESKEW_METHODS = ("projection", "min_area_rect")
 @dataclass
 class PreprocessConfig:
     grayscale: bool = True
-    denoise: str | None = "nlmeans"
+    denoise: str | None = "median"
     deskew: bool = True
     deskew_method: str = "projection"
     threshold: bool = True
+    despeckle: bool = True
     max_skew: float = 10.0
-    threshold_block_size: int = 31
-    threshold_c: int = 15
+    median_ksize: int = 5
+    nlmeans_h: float = 15.0
+    threshold_block_size: int = 51
+    threshold_c: int = 25
+    despeckle_max_area: int = 12
 
     def __post_init__(self) -> None:
         if self.denoise is not None and self.denoise not in DENOISE_METHODS:
@@ -56,11 +65,13 @@ class PreprocessConfig:
             raise ValueError(f"deskew_method must be one of {DESKEW_METHODS}")
         if self.threshold_block_size % 2 == 0 or self.threshold_block_size < 3:
             raise ValueError("threshold_block_size must be an odd number >= 3")
+        if self.median_ksize % 2 == 0 or self.median_ksize < 3:
+            raise ValueError("median_ksize must be an odd number >= 3")
 
     @classmethod
     def disabled(cls) -> PreprocessConfig:
         """No preprocessing at all: the raw render goes straight to Tesseract."""
-        return cls(grayscale=False, denoise=None, deskew=False, threshold=False)
+        return cls(grayscale=False, denoise=None, deskew=False, threshold=False, despeckle=False)
 
 
 # --------------------------------------------------------------------------- preprocessing
@@ -74,11 +85,15 @@ def to_grayscale(image: np.ndarray) -> np.ndarray:
     return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 
-def denoise(gray: np.ndarray, method: str = "nlmeans") -> np.ndarray:
-    if method == "nlmeans":
-        return cv2.fastNlMeansDenoising(gray, None, h=12, templateWindowSize=7, searchWindowSize=21)
+def denoise(
+    gray: np.ndarray, method: str = "median", median_ksize: int = 5, nlmeans_h: float = 15.0
+) -> np.ndarray:
     if method == "median":
-        return cv2.medianBlur(gray, 3)
+        return cv2.medianBlur(gray, median_ksize)
+    if method == "nlmeans":
+        return cv2.fastNlMeansDenoising(
+            gray, None, h=nlmeans_h, templateWindowSize=7, searchWindowSize=21
+        )
     raise ValueError(f"Unknown denoise method {method!r}")
 
 
@@ -179,10 +194,22 @@ def deskew(gray: np.ndarray, method: str = "projection", max_angle: float = 10.0
     return rotate(gray, -angle), angle
 
 
-def adaptive_threshold(gray: np.ndarray, block_size: int = 31, c: int = 15) -> np.ndarray:
+def adaptive_threshold(gray: np.ndarray, block_size: int = 51, c: int = 25) -> np.ndarray:
+    """Gaussian-weighted local threshold: a pixel is ink if darker than its neighbourhood."""
     return cv2.adaptiveThreshold(
         gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, block_size, c
     )
+
+
+def despeckle(binary: np.ndarray, max_area: int = 12) -> np.ndarray:
+    """Remove black connected components of at most ``max_area`` pixels from a binary page."""
+    ink = (binary < 128).astype(np.uint8)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    small = np.zeros(count, dtype=bool)
+    small[1:] = stats[1:, cv2.CC_STAT_AREA] <= max_area
+    cleaned = binary.copy()
+    cleaned[small[labels]] = 255
+    return cleaned
 
 
 @dataclass
@@ -203,7 +230,7 @@ def preprocess(image: np.ndarray, config: PreprocessConfig | None = None) -> Pre
         out = to_grayscale(out)
         steps.append("grayscale")
     if config.denoise:
-        out = denoise(out, config.denoise)
+        out = denoise(out, config.denoise, config.median_ksize, config.nlmeans_h)
         steps.append(f"denoise:{config.denoise}")
     if config.deskew:
         out, skew = deskew(out, method=config.deskew_method, max_angle=config.max_skew)
@@ -211,6 +238,9 @@ def preprocess(image: np.ndarray, config: PreprocessConfig | None = None) -> Pre
     if config.threshold:
         out = adaptive_threshold(out, config.threshold_block_size, config.threshold_c)
         steps.append("threshold:adaptive")
+        if config.despeckle:
+            out = despeckle(out, config.despeckle_max_area)
+            steps.append("despeckle")
     return PreprocessResult(image=out, skew_angle=skew, steps=steps)
 
 
