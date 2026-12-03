@@ -469,8 +469,9 @@ def ensure_shall_style(statement: str) -> str:
 def acceptance_criteria(candidate: Candidate, rtype: RequirementType) -> list[str]:
     """Template criteria. The heuristic cannot invent test cases, so these stay generic."""
     quantities = re.findall(
-        r"\d+(?:\.\d+)?\s*(?:%|ms|milliseconds?|seconds?|minutes?|hours?|days?|years?|MB|GB|"
-        r"concurrent users|users)?",
+        # Numbers with an optional unit; clock times such as 07:00 are skipped.
+        r"(?<![\d:.])\d+(?:\.\d+)?(?![\d:])\s*(?:%|ms|milliseconds?|seconds?|minutes?|hours?|"
+        r"days?|years?|MB|GB|concurrent users|users)?",
         candidate.statement,
     )
     quantities = [q.strip() for q in quantities if q.strip()]

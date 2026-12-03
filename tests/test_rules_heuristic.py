@@ -195,3 +195,11 @@ def test_get_provider():
     assert get_provider("heuristic").name == "heuristic"
     with pytest.raises(ValueError):
         get_provider("gpt")
+
+
+def test_acceptance_criteria_skip_clock_times():
+    from reqrag.rules import acceptance_criteria
+
+    candidate = normalize_clause("The portal shall be available 99.5% of the time from 07:00.")
+    (criterion,) = acceptance_criteria(candidate, RequirementType.non_functional)
+    assert criterion.endswith("99.5%.")
