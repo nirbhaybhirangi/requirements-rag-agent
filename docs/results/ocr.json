@@ -17,7 +17,7 @@
       -3.0,
       3.5
     ],
-    "seconds": 20.0
+    "seconds": 23.1
   },
   "grayscale + deskew": {
     "cer_per_page": [
@@ -37,7 +37,7 @@
       -3.0,
       3.5
     ],
-    "seconds": 12.2
+    "seconds": 17.4
   },
   "grayscale + denoise + deskew": {
     "cer_per_page": [
@@ -57,7 +57,7 @@
       -3.0,
       3.5
     ],
-    "seconds": 12.8
+    "seconds": 15.7
   },
   "full (+ adaptive threshold + despeckle)": {
     "cer_per_page": [
@@ -77,7 +77,7 @@
       -3.0,
       3.5
     ],
-    "seconds": 8.5
+    "seconds": 10.6
   },
   "full without despeckle": {
     "cer_per_page": [
@@ -97,6 +97,6 @@
       -3.0,
       3.5
     ],
-    "seconds": 9.6
+    "seconds": 8.9
   }
 }
