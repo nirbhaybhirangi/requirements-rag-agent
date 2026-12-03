@@ -122,10 +122,14 @@ def test_expand_paths_and_unique_ids(tmp_path):
 
 @pytest.mark.tesseract
 def test_tesseract_reads_a_rotated_scan(scanned_pdf):
-    doc = load_document(scanned_pdf, ocr=TesseractOCR(), dpi=150)
+    # 300 DPI matches the OCR evaluation. Different Tesseract builds (e.g. Ubuntu's apt package vs
+    # the Windows 5.5 build) misread different words, so require most key words rather than one.
+    doc = load_document(scanned_pdf, ocr=TesseractOCR(), dpi=300)
     page1 = doc.pages[0]
     assert page1.method == "ocr"
-    assert "appointments" in page1.text.lower()
+    text = page1.text.lower()
+    keywords = ["project", "overview", "portal", "appointments", "patients"]
+    assert sum(word in text for word in keywords) >= 4, text
     assert page1.ocr_confidence is not None and page1.ocr_confidence > 60
     assert page1.skew_angle is not None and abs(page1.skew_angle - 2.5) <= 1.0
 
