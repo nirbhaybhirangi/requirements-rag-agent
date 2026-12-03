@@ -37,6 +37,8 @@ class Priority(StrEnum):
     wont = "Won't"
 
 
+PRIORITY_RANK = {Priority.must: 0, Priority.should: 1, Priority.could: 2, Priority.wont: 3}
+
 # Categories that describe a quality of the system rather than a behaviour.
 QUALITY_CATEGORIES = frozenset(
     {
