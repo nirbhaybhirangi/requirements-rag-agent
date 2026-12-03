@@ -443,6 +443,13 @@ def ensure_shall_style(statement: str) -> str:
     candidate = normalize_clause(statement)
     if candidate:
         return candidate.statement
+    declarative = re.match(r"^(?P<subj>.+?)\s+(?P<verb>is|are)\s+(?P<rest>.+?)\.?$", statement.strip())
+    if declarative:
+        subject = _lower_first(declarative.group("subj"))
+        return (
+            f"The system shall ensure that {subject} "
+            f"{declarative.group('verb')} {declarative.group('rest')}."
+        )
     return f"The system shall satisfy the following need: {statement.strip().rstrip('.')}."
 
 
