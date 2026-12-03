@@ -49,10 +49,16 @@ def extract_page_text(page) -> str:
     # (A median would be dominated by paragraph gaps on pages of one-line paragraphs.)
     positive = [g for g in gaps if g >= 1.0]
     typical_gap = min(positive) if positive else 0.0
+    right_edge = max(line["x1"] for line in lines)
     out = [lines[0]["text"]]
     for previous, line, gap in zip(lines, lines[1:], gaps, strict=False):
+        # A sentence that ends well before the right margin did not wrap: it ends a paragraph.
+        short_final_line = previous["text"].rstrip().endswith((".", "!", "?", ":")) and (
+            previous["x1"] < right_edge * 0.85
+        )
         new_paragraph = (
             gap > max(2.0, typical_gap * 1.5)
+            or short_final_line
             or _font_signature(line) != _font_signature(previous)
             or BULLET_RE.match(line["text"]) is not None
         )
