@@ -21,7 +21,7 @@ import re
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 
-from .ingest.base import Document
+from .ingest.base import Document, Page
 
 BLOCK_RE = re.compile(r"\S(?:.*?\S)?(?=[ \t]*\n[ \t]*\n|\s*\Z)", re.DOTALL)
 SENTENCE_END_RE = re.compile(r"(?<=[.!?])\s+")
@@ -81,7 +81,8 @@ def is_heading(block: str) -> bool:
 
 def _blocks(text: str) -> list[_Block]:
     return [
-        _Block(m.start(), m.end(), m.group(0), is_heading(m.group(0))) for m in BLOCK_RE.finditer(text)
+        _Block(m.start(), m.end(), m.group(0), is_heading(m.group(0)))
+        for m in BLOCK_RE.finditer(text)
     ]
 
 
@@ -91,7 +92,7 @@ def _split_long(block: _Block, max_chars: int) -> list[_Block]:
     sentence_starts = [0] + [m.end() for m in SENTENCE_END_RE.finditer(block.text)]
     piece_start = 0
     last_good_end = 0
-    for start in sentence_starts[1:] + [len(block.text)]:
+    for start in [*sentence_starts[1:], len(block.text)]:
         end = start
         if end - piece_start > max_chars and last_good_end > piece_start:
             pieces.append(_make_piece(block, piece_start, last_good_end))
@@ -114,7 +115,38 @@ def _make_piece(block: _Block, start: int, end: int) -> _Block:
     return _Block(block.start + start, block.start + start + len(stripped), stripped, False)
 
 
-def chunk_document(document: Document, max_chars: int = 600, overlap_chars: int = 150) -> list[Chunk]:
+def _flush(
+    chunks: list[Chunk],
+    document: Document,
+    page: Page,
+    blocks: list[_Block],
+    section: str | None,
+    counter: int,
+) -> int:
+    """Append the chunk made of ``blocks`` (unless it is only headings); return the counter."""
+    if not blocks or all(b.is_heading for b in blocks):
+        return counter
+    counter += 1
+    start, end = blocks[0].start, blocks[-1].end
+    chunks.append(
+        Chunk(
+            chunk_id=f"{document.doc_id}-p{page.number}-c{counter}",
+            doc_id=document.doc_id,
+            page=page.number,
+            text=page.text[start:end],
+            char_start=start,
+            char_end=end,
+            section=section,
+            source_method=page.method,
+            ocr_confidence=page.ocr_confidence,
+        )
+    )
+    return counter
+
+
+def chunk_document(
+    document: Document, max_chars: int = 600, overlap_chars: int = 150
+) -> list[Chunk]:
     """Chunk every page of ``document``. Chunk ids are ``<doc_id>-p<page>-c<n>``."""
     if max_chars < 100:
         raise ValueError("max_chars must be at least 100")
@@ -134,36 +166,16 @@ def chunk_document(document: Document, max_chars: int = 600, overlap_chars: int 
         current: list[_Block] = []
         current_section: str | None = None
 
-        def flush() -> None:
-            nonlocal counter
-            if not current or all(b.is_heading for b in current):
-                return
-            counter += 1
-            start, end = current[0].start, current[-1].end
-            chunks.append(
-                Chunk(
-                    chunk_id=f"{document.doc_id}-p{page.number}-c{counter}",
-                    doc_id=document.doc_id,
-                    page=page.number,
-                    text=page.text[start:end],
-                    char_start=start,
-                    char_end=end,
-                    section=current_section,
-                    source_method=page.method,
-                    ocr_confidence=page.ocr_confidence,
-                )
-            )
-
         for block in blocks:
             if block.is_heading:
-                flush()
+                counter = _flush(chunks, document, page, current, current_section, counter)
                 section = block.text.lstrip("#").strip().rstrip(":")
                 current = [block]
                 current_section = section
                 continue
             size = block.end - current[0].start if current else len(block.text)
             if current and size > max_chars:
-                flush()
+                counter = _flush(chunks, document, page, current, current_section, counter)
                 previous = current[-1]
                 carry = (
                     [previous]
@@ -178,7 +190,7 @@ def chunk_document(document: Document, max_chars: int = 600, overlap_chars: int 
                 if not current:
                     current_section = section
                 current.append(block)
-        flush()
+        counter = _flush(chunks, document, page, current, current_section, counter)
     return chunks
 
 

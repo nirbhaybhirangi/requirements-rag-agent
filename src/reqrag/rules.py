@@ -11,11 +11,11 @@ meeting logistics are skipped.
 
 Normalisation rewrites a clause into one of a few templates:
 
-* system subject         "The portal must X"            -> "The system shall X"
-* actor capability       "Doctors want to see X"        -> "The system shall allow doctors to see X"
-* actor wish for a thing "The manager would like a X"   -> "The system shall provide the manager with a X"
-* other subject          "Patient data must be X"       -> "The system shall ensure that patient data is X"
-* "ability to X"                                       -> "The system shall provide the ability to X"
+* system subject:  "The portal must X"          -> "The system shall X"
+* actor ability:   "Doctors want to see X"      -> "The system shall allow doctors to see X"
+* actor wish:      "The manager would like a X" -> "The system shall provide the manager with a X"
+* other subject:   "Patient data must be X"     -> "The system shall ensure that patient data is X"
+* ability:         "... ability to X"           -> "The system shall provide the ability to X"
 """
 
 from __future__ import annotations
@@ -29,7 +29,9 @@ from .schema import QUALITY_CATEGORIES, Category, Priority, RequirementType
 
 ABBREVIATIONS = {"dr", "mr", "mrs", "ms", "prof", "e.g", "i.e", "etc", "vs", "no", "fig", "approx"}
 BULLET_RE = re.compile("^\\s*([-*\u2022\u25cf]|\\d+[.)])\\s+")
-SPEAKER_RE = re.compile(r"^(?P<name>[A-Z][\w.']*(?:\s+[A-Z][\w.']*){0,3})\s*\((?P<role>[^)]{2,40})\)\s*:\s*")
+SPEAKER_RE = re.compile(
+    r"^(?P<name>[A-Z][\w.']*(?:\s+[A-Z][\w.']*){0,3})\s*\((?P<role>[^)]{2,40})\)\s*:\s*"
+)
 LABEL_RE = re.compile(r"^(?P<label>[A-Z][\w'-]*(?:\s+[\w'-]+){0,2})\s*:\s+(?=\S)")
 SKIP_LABELS = {"open question", "question", "next meeting", "attendees", "date", "action item"}
 
@@ -283,7 +285,9 @@ CATEGORY_ORDER = [
     Category.interface,
     Category.data,
 ]
-_COMPILED = {cat: [re.compile(p, re.IGNORECASE) for p in pats] for cat, pats in CATEGORY_PATTERNS.items()}
+_COMPILED = {
+    cat: [re.compile(p, re.IGNORECASE) for p in pats] for cat, pats in CATEGORY_PATTERNS.items()
+}
 
 
 def classify(text: str) -> tuple[RequirementType, Category]:
@@ -352,7 +356,9 @@ def normalize_clause(clause: str, role: str | None = None) -> Candidate | None:
         statement = re.sub(r"\s+", " ", statement).strip()
         if not statement.endswith("."):
             statement += "."
-        return Candidate(statement, clause.strip(), template, TEMPLATE_CONFIDENCE[template], actor, action)
+        return Candidate(
+            statement, clause.strip(), template, TEMPLATE_CONFIDENCE[template], actor, action
+        )
 
     m = re.match(
         rf"^{SYSTEM_SUBJECT}\s+(?:{MODALS})\s+(?P<neg>not\s+)?(?P<rest>.+)$", text, re.IGNORECASE
@@ -368,7 +374,9 @@ def normalize_clause(clause: str, role: str | None = None) -> Candidate | None:
     )
     if m and is_actor(m.group("actor")):
         actor = _resolve_actor(m.group("actor"), role)
-        return make(f"The system shall allow {actor} to {m.group('vp')}", "actor_able", actor, m.group("vp"))
+        return make(
+            f"The system shall allow {actor} to {m.group('vp')}", "actor_able", actor, m.group("vp")
+        )
 
     m = re.match(
         rf"^(?P<actor>.+?){ADVERBS}\s+(?:{WISH}|must|should|shall|can)\s+(?P<vp>.+)$",
@@ -397,7 +405,9 @@ def normalize_clause(clause: str, role: str | None = None) -> Candidate | None:
         re.IGNORECASE,
     )
     if m:
-        return make(f"The system shall {_past_to_base(m.group('verb').lower())} {m.group('rest')}", "nice")
+        return make(
+            f"The system shall {_past_to_base(m.group('verb').lower())} {m.group('rest')}", "nice"
+        )
 
     m = re.search(r"\bability\s+to\s+(?P<vp>.+)$", text, re.IGNORECASE)
     if m:
@@ -411,7 +421,8 @@ def normalize_clause(clause: str, role: str | None = None) -> Candidate | None:
     if m and not is_actor(m.group("subj")):
         subject = _lower_first(m.group("subj"))
         return make(
-            f"The system shall ensure that {subject} {_conjugate(subject, m.group('vp'))}", "subject"
+            f"The system shall ensure that {subject} {_conjugate(subject, m.group('vp'))}",
+            "subject",
         )
     return None
 
@@ -443,7 +454,9 @@ def ensure_shall_style(statement: str) -> str:
     candidate = normalize_clause(statement)
     if candidate:
         return candidate.statement
-    declarative = re.match(r"^(?P<subj>.+?)\s+(?P<verb>is|are)\s+(?P<rest>.+?)\.?$", statement.strip())
+    declarative = re.match(
+        r"^(?P<subj>.+?)\s+(?P<verb>is|are)\s+(?P<rest>.+?)\.?$", statement.strip()
+    )
     if declarative:
         subject = _lower_first(declarative.group("subj"))
         return (

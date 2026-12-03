@@ -16,7 +16,8 @@ def test_cer():
     assert cer("hello  \n world", "hello world") == 0.0  # whitespace is normalised
     assert cer("hellp world", "hello world") == pytest.approx(1 / 11)
     assert cer("", "") == 0.0 and cer("x", "") == 1.0
-    assert normalize_for_cer("“quote” — it’s") == "\"quote\" - it's"
+    text = chr(0x201C) + "quote" + chr(0x201D) + " " + chr(0x2014) + " it" + chr(0x2019) + "s"
+    assert normalize_for_cer(text) == '"quote" - it\'s'
 
 
 def test_retrieval_metrics():
@@ -30,10 +31,13 @@ def test_retrieval_metrics():
 
 
 def test_similarity_ignores_boilerplate():
-    assert similarity(
-        "The system shall allow patients to book appointments online.",
-        "Patients book appointments online",
-    ) > 90
+    assert (
+        similarity(
+            "The system shall allow patients to book appointments online.",
+            "Patients book appointments online",
+        )
+        > 90
+    )
 
 
 def test_match_requirements_is_one_to_one():

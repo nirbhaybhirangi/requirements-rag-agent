@@ -145,7 +145,7 @@ def _skew_projection(gray: np.ndarray, max_angle: float) -> float:
 
 def _skew_min_area_rect(gray: np.ndarray, max_angle: float) -> float:
     mask = _text_mask(gray)
-    h, w = mask.shape
+    w = mask.shape[1]
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (max(15, w // 40), 3))
     lines = cv2.dilate(mask, kernel, iterations=1)
     contours, _ = cv2.findContours(lines, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)

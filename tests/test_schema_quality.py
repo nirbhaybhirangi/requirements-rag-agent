@@ -93,7 +93,9 @@ def test_unverifiable_only_for_non_functional():
     vague = "The system shall protect patient data."
     assert "UNVERIFIABLE" in codes(vague, "non_functional")
     assert "UNVERIFIABLE" not in codes(vague, "functional")
-    assert "UNVERIFIABLE" not in codes("The system shall encrypt data with AES-256.", "non_functional")
+    assert "UNVERIFIABLE" not in codes(
+        "The system shall encrypt data with AES-256.", "non_functional"
+    )
     assert "UNVERIFIABLE" not in codes("The system shall comply with GDPR.", "non_functional")
 
 

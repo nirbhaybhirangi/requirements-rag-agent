@@ -26,7 +26,10 @@ DRAFT = {
             "priority": "Must",
             "acceptance_criteria": ["A patient books a free slot and receives a confirmation."],
             "source_refs": [
-                {"chunk_id": "brief-p1-c1", "quote": "Patients must be able to book appointments online."}
+                {
+                    "chunk_id": "brief-p1-c1",
+                    "quote": "Patients must be able to book appointments online.",
+                }
             ],
         },
         {
@@ -85,7 +88,9 @@ def test_ollama_provider_with_mock_transport():
     def handler(request: httpx.Request) -> httpx.Response:
         seen["url"] = str(request.url)
         seen["body"] = json.loads(request.content)
-        return httpx.Response(200, json={"message": {"role": "assistant", "content": json.dumps(DRAFT)}})
+        return httpx.Response(
+            200, json={"message": {"role": "assistant", "content": json.dumps(DRAFT)}}
+        )
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
     provider = OllamaProvider(model="llama3.1:8b", host="http://ollama:11434", client=client)
@@ -114,7 +119,9 @@ def test_ollama_errors_are_clear():
     with pytest.raises(ProviderError, match="ollama serve"):
         OllamaProvider(host="http://x", client=down).generate_requirements(CHUNKS)
 
-    error = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(404, text="no model")))
+    error = httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(404, text="no model"))
+    )
     with pytest.raises(ProviderError, match="404"):
         OllamaProvider(host="http://x", client=error).generate_requirements(CHUNKS)
 
@@ -158,7 +165,9 @@ def message(stop_reason="end_turn", parsed=None, **extra):
 
 def test_anthropic_request_shape_and_result():
     fake = FakeAnthropic(message(parsed=DraftRequirementSet.model_validate(DRAFT)))
-    provider = AnthropicProvider(model="claude-opus-5-5", client=fake, effort="medium", max_tokens=32000)
+    provider = AnthropicProvider(
+        model="claude-opus-5-5", client=fake, effort="medium", max_tokens=32000
+    )
     result = provider.generate_requirements(CHUNKS, "Extract everything")
     (call,) = fake.calls
     assert call["model"] == "claude-opus-5-5"
@@ -186,7 +195,7 @@ def test_anthropic_reports_fallback_model():
 
 def test_anthropic_refusal_and_truncation():
     refused = FakeAnthropic(message("refusal", stop_details=SimpleNamespace(category="cyber")))
-    with pytest.raises(ProviderError, match="declined.*cyber"):
+    with pytest.raises(ProviderError, match=r"declined.*cyber"):
         AnthropicProvider(client=refused).generate_requirements(CHUNKS)
     truncated = FakeAnthropic(message("max_tokens"))
     with pytest.raises(ProviderError, match="REQRAG_MAX_TOKENS"):

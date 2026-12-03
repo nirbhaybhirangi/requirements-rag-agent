@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+from itertools import pairwise
 from pathlib import Path
 from statistics import median
 
@@ -44,7 +45,7 @@ def extract_page_text(page) -> str:
     lines = page.extract_text_lines(layout=False, strip=True, return_chars=True)
     if not lines:
         return ""
-    gaps = [b["top"] - a["bottom"] for a, b in zip(lines, lines[1:], strict=False)]
+    gaps = [b["top"] - a["bottom"] for a, b in pairwise(lines)]
     # The smallest regular gap is the spacing between lines of the same paragraph.
     # (A median would be dominated by paragraph gaps on pages of one-line paragraphs.)
     positive = [g for g in gaps if g >= 1.0]

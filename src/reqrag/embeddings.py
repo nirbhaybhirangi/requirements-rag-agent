@@ -14,6 +14,7 @@ from __future__ import annotations
 import logging
 import zlib
 from collections.abc import Sequence
+from itertools import pairwise
 from typing import Protocol, runtime_checkable
 
 import numpy as np
@@ -65,7 +66,7 @@ class HashingEmbedder:
             for i in range(len(padded) - self.char_ngrams + 1):
                 key = "c:" + padded[i : i + self.char_ngrams]
                 feats[key] = feats.get(key, 0.0) + self.char_weight
-        for a, b in zip(words, words[1:], strict=False):
+        for a, b in pairwise(words):
             key = f"b:{a}_{b}"
             feats[key] = feats.get(key, 0.0) + 1.0
         return feats

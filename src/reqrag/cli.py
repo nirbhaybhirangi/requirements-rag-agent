@@ -77,7 +77,9 @@ def search_cmd(
     for rank, hit in enumerate(retriever.search(query, k=k), start=1):
         c = hit.chunk
         preview = " ".join(c.text.split())[:160]
-        typer.echo(f"{rank}. [{c.chunk_id}] {c.doc_id} p{c.page} score={hit.score:.4f}\n   {preview}")
+        typer.echo(
+            f"{rank}. [{c.chunk_id}] {c.doc_id} p{c.page} score={hit.score:.4f}\n   {preview}"
+        )
 
 
 @app.command("generate")

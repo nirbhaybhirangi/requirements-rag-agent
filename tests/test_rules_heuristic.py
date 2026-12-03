@@ -19,7 +19,11 @@ from reqrag.schema import Category, Priority, RequirementType
     ("clause", "role", "expected"),
     [
         ("The portal must send a reminder.", None, "The system shall send a reminder."),
-        ("The system should not store card numbers.", None, "The system shall not store card numbers."),
+        (
+            "The system should not store card numbers.",
+            None,
+            "The system shall not store card numbers.",
+        ),
         (
             "Patients must be able to book an appointment online.",
             None,
@@ -93,7 +97,10 @@ def test_non_requirements_are_skipped(text):
 
 def test_reported_speech_prefix_is_removed():
     (candidate,) = extract_candidates(
-        Sentence("Dr. Rao asked about letters; the team agreed that patients should be able to upload PDFs.")
+        Sentence(
+            "Dr. Rao asked about letters; the team agreed that patients "
+            "should be able to upload PDFs."
+        )
     )
     assert candidate.statement == "The system shall allow patients to upload PDFs."
 

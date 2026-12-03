@@ -2,14 +2,13 @@ import csv
 import json
 
 import pytest
-
 from conftest import SAMPLE_DIR
+
 from reqrag.chunking import Chunk
+from reqrag.embeddings import HashingEmbedder
 from reqrag.export import export, to_markdown, traceability_rows
 from reqrag.pipeline import PipelineConfig, dedupe, generate, run_pipeline
-from reqrag.providers import HeuristicProvider
 from reqrag.retrieval import Retriever, build_store
-from reqrag.embeddings import HashingEmbedder
 from reqrag.schema import Requirement, RequirementSet, RunMetadata, SourceRef
 
 TRANSCRIPT = SAMPLE_DIR / "synthetic_meeting_transcript.txt"
@@ -26,7 +25,10 @@ def test_pipeline_on_samples(sample_result):
     assert len(rs.functional) >= 10 and len(rs.non_functional) >= 10
     assert [r.id for r in rs.functional][:3] == ["FR-001", "FR-002", "FR-003"]
     assert all(r.source_refs for r in rs.requirements)
-    assert {s.doc_id for s in rs.metadata.sources} == {"synthetic_brief", "synthetic_meeting_transcript"}
+    assert {s.doc_id for s in rs.metadata.sources} == {
+        "synthetic_brief",
+        "synthetic_meeting_transcript",
+    }
     fast = next(r for r in rs.requirements if "fast" in r.statement)
     assert {"AMBIGUOUS_TERM", "UNVERIFIABLE"} <= {w.code for w in fast.quality_warnings}
     assert "generation mode: full" in rs.metadata.notes

@@ -3,13 +3,13 @@ import pytest
 pytest.importorskip("fastapi")
 pytest.importorskip("multipart")
 
-from fastapi.testclient import TestClient  # noqa: E402
+from conftest import SAMPLE_DIR
+from fastapi.testclient import TestClient
 
-from conftest import SAMPLE_DIR  # noqa: E402
-from reqrag.api import create_app  # noqa: E402
-from reqrag.chunking import Chunk  # noqa: E402
-from reqrag.embeddings import HashingEmbedder  # noqa: E402
-from reqrag.retrieval import build_store  # noqa: E402
+from reqrag.api import create_app
+from reqrag.chunking import Chunk
+from reqrag.embeddings import HashingEmbedder
+from reqrag.retrieval import build_store
 
 TRANSCRIPT = SAMPLE_DIR / "synthetic_meeting_transcript.txt"
 
@@ -43,7 +43,9 @@ def test_generate_from_upload(index_dir):
 
 def test_generate_rejects_bad_input(index_dir):
     client = TestClient(create_app(index_dir))
-    bad_type = client.post("/generate", files={"files": ("x.exe", b"MZ", "application/octet-stream")})
+    bad_type = client.post(
+        "/generate", files={"files": ("x.exe", b"MZ", "application/octet-stream")}
+    )
     assert bad_type.status_code == 415
     bad_provider = client.post(
         "/generate", files={"files": ("a.txt", b"Users must log in.", "text/plain")},

@@ -89,7 +89,11 @@ def dedupe(
     merged: dict[int, Requirement] = {}
     for i, req in enumerate(requirements):
         match = next(
-            (k for k in kept if requirements[k].type == req.type and vectors[i] @ vectors[k] >= threshold),
+            (
+                k
+                for k in kept
+                if requirements[k].type == req.type and vectors[i] @ vectors[k] >= threshold
+            ),
             None,
         )
         if match is None:

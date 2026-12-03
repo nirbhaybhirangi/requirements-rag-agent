@@ -17,8 +17,8 @@ from dataclasses import dataclass
 from rapidfuzz import fuzz
 from rapidfuzz.distance import Levenshtein
 
-QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})
-DASHES = str.maketrans({"–": "-", "—": "-", "−": "-"})
+QUOTES = str.maketrans({chr(0x2018): "'", chr(0x2019): "'", chr(0x201C): '"', chr(0x201D): '"'})
+DASHES = str.maketrans({chr(0x2013): "-", chr(0x2014): "-", chr(0x2212): "-"})
 
 
 def normalize_for_cer(text: str) -> str:
@@ -93,9 +93,7 @@ def match_requirements(
 ) -> MatchResult:
     """Greedy one-to-one matching: best-scoring pairs first, each side used at most once."""
     candidates = [
-        (similarity(p, g), i, j)
-        for i, p in enumerate(predicted)
-        for j, g in enumerate(gold)
+        (similarity(p, g), i, j) for i, p in enumerate(predicted) for j, g in enumerate(gold)
     ]
     candidates.sort(key=lambda t: (-t[0], t[1], t[2]))
     used_p: set[int] = set()

@@ -112,7 +112,9 @@ def drafts_to_requirements(
             if fuzz.partial_ratio(ref.quote.lower(), chunk.text.lower()) >= 85:
                 grounded += 1
             refs.append(
-                SourceRef(doc=chunk.doc_id, page=chunk.page, chunk_id=chunk.chunk_id, quote=ref.quote)
+                SourceRef(
+                    doc=chunk.doc_id, page=chunk.page, chunk_id=chunk.chunk_id, quote=ref.quote
+                )
             )
         if not refs:
             notes.append(f"Dropped requirement without a valid source: {draft.statement[:80]!r}")

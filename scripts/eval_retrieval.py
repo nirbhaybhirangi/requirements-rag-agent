@@ -55,7 +55,9 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=ROOT / "docs" / "results" / "retrieval.json")
     args = parser.parse_args()
 
-    queries = [json.loads(line) for line in QUERIES.read_text(encoding="utf-8").splitlines() if line]
+    queries = [
+        json.loads(line) for line in QUERIES.read_text(encoding="utf-8").splitlines() if line
+    ]
     _, chunks = ingest(CORPUS, PipelineConfig(ocr=False, max_chars=300, overlap_chars=0))
     systems = {}
     hashing = HashingEmbedder()

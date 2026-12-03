@@ -18,7 +18,13 @@ from pydantic import ValidationError
 from ..chunking import Chunk
 from ..config import get_setting
 from ..schema import DraftRequirementSet, RequirementSet, RunMetadata
-from .base import SYSTEM_PROMPT, ProviderError, assign_ids, build_user_prompt, drafts_to_requirements
+from .base import (
+    SYSTEM_PROMPT,
+    ProviderError,
+    assign_ids,
+    build_user_prompt,
+    drafts_to_requirements,
+)
 
 logger = logging.getLogger(__name__)
 

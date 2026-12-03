@@ -87,8 +87,9 @@ ESCAPE_CLAUSES = [
 ]
 
 PASSIVE_VAGUE_RE = re.compile(
-    r"\b(?:shall\s+be|is|are)\s+(handled|supported|managed|processed|addressed|considered|taken care of|"
-    r"dealt with|done|improved|optimi[sz]ed|maximi[sz]ed|minimi[sz]ed|enhanced|possible)\b",
+    r"\b(?:shall\s+be|is|are)\s+(handled|supported|managed|processed|addressed|considered|"
+    r"taken care of|dealt with|done|improved|optimi[sz]ed|maximi[sz]ed|minimi[sz]ed|"
+    r"enhanced|possible)\b",
     re.IGNORECASE,
 )
 TBD_RE = re.compile(r"\b(TBD|TBC|TBA|to be (determined|decided|confirmed))\b", re.IGNORECASE)

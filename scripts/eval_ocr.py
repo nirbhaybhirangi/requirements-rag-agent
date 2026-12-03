@@ -5,7 +5,7 @@ data/eval/ocr_ground_truth.json). Hypothesis = Tesseract output for the image-on
 data/sample/synthetic_brief_scanned.pdf, rendered at 300 DPI, under several preprocessing
 configurations. CER is computed after whitespace normalisation (reqrag.evaluation.cer).
 
-Usage:  python scripts/eval_ocr.py [--out docs/results/ocr.json] [--figure docs/ocr_preprocessing.png]
+Usage:  python scripts/eval_ocr.py [--dpi 300] [--out PATH] [--figure PATH]
 """
 
 from __future__ import annotations
@@ -66,7 +66,10 @@ def main() -> None:
     truth = json.loads(GROUND_TRUTH.read_text(encoding="utf-8"))["pages"]
     pages = [render_pdf_page(SCANNED, i, dpi=args.dpi) for i in range(len(truth))]
     results = {}
-    print(f"{'configuration':42s} {'CER p1':>7s} {'CER p2':>7s} {'CER p3':>7s} {'mean':>7s} {'conf':>5s}")
+    print(
+        f"{'configuration':42s} {'CER p1':>7s} {'CER p2':>7s} {'CER p3':>7s} "
+        f"{'mean':>7s} {'conf':>5s}"
+    )
     for name, config in CONFIGS.items():
         ocr = TesseractOCR(preprocess_config=config)
         start = time.perf_counter()
@@ -78,7 +81,9 @@ def main() -> None:
             angles.append(out.skew_angle)
         # Pool characters across pages so long pages weigh more (micro average).
         total_ref = sum(len(" ".join(r["text"].split())) for r in truth)
-        pooled = sum(c * len(" ".join(r["text"].split())) for c, r in zip(per_page, truth, strict=True))
+        pooled = sum(
+            c * len(" ".join(r["text"].split())) for c, r in zip(per_page, truth, strict=True)
+        )
         results[name] = {
             "cer_per_page": [round(c, 4) for c in per_page],
             "cer": round(pooled / total_ref, 4),

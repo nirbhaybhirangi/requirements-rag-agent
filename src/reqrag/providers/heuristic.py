@@ -40,7 +40,9 @@ class HeuristicProvider:
                     if chunk.ocr_confidence is not None:
                         confidence *= 0.5 + 0.5 * min(chunk.ocr_confidence, 100.0) / 100.0
                     where = f"'{chunk.section}'" if chunk.section else "the document"
-                    who = f" by the {sentence.speaker_role.lower()}" if sentence.speaker_role else ""
+                    who = (
+                        f" by the {sentence.speaker_role.lower()}" if sentence.speaker_role else ""
+                    )
                     prefix = "FR" if rtype.value == "functional" else "NFR"
                     requirement = Requirement(
                         id=f"{prefix}-{len(requirements) + 1:03d}",

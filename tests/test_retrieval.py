@@ -17,9 +17,7 @@ TEXTS = [
 
 
 def make_chunks() -> list[Chunk]:
-    return [
-        Chunk(f"doc-p1-c{i}", "doc", 1, text, 0, len(text)) for i, text in enumerate(TEXTS, 1)
-    ]
+    return [Chunk(f"doc-p1-c{i}", "doc", 1, text, 0, len(text)) for i, text in enumerate(TEXTS, 1)]
 
 
 def test_tokenize_and_stem():

@@ -28,7 +28,13 @@ from typing import Any
 from ..chunking import Chunk
 from ..config import get_int, get_setting
 from ..schema import DraftRequirementSet, RequirementSet, RunMetadata
-from .base import SYSTEM_PROMPT, ProviderError, assign_ids, build_user_prompt, drafts_to_requirements
+from .base import (
+    SYSTEM_PROMPT,
+    ProviderError,
+    assign_ids,
+    build_user_prompt,
+    drafts_to_requirements,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -96,7 +102,9 @@ class AnthropicProvider:
             )
         drafts = getattr(message, "parsed_output", None)
         if drafts is None:
-            raise ProviderError(f"No structured output returned (stop_reason={message.stop_reason})")
+            raise ProviderError(
+                f"No structured output returned (stop_reason={message.stop_reason})"
+            )
 
         served_by = getattr(message, "model", self.model)
         iterations = getattr(getattr(message, "usage", None), "iterations", None) or []

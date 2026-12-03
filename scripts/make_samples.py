@@ -1,3 +1,4 @@
+# ruff: noqa: E501  (the transcript keeps one speaker turn per line)
 """Generate the SYNTHETIC sample documents in data/sample/.
 
 Everything here is invented: "Northbrook Family Clinic" is a fictional organisation and the

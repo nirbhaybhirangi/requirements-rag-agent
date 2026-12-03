@@ -94,6 +94,11 @@ def text_page_image() -> np.ndarray:
     with tempfile.TemporaryDirectory() as tmp:
         pdf = write_text_pdf(
             Path(tmp) / "lines.pdf",
-            [[f"Line {i}: the system shall send an SMS reminder before the visit." for i in range(18)]],
+            [
+                [
+                    f"Line {i}: the system shall send an SMS reminder before the visit."
+                    for i in range(18)
+                ]
+            ],
         )
         return render_pdf_page(pdf, 0, dpi=150)

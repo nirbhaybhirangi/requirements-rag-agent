@@ -50,13 +50,20 @@ def to_markdown(rs: RequirementSet, title: str = "Software Requirements") -> str
         "Sources: "
         + ", ".join(
             f"`{s.doc_id}` ({s.pages} page(s)"
-            + (f", OCR on pages {s.ocr_pages}, mean confidence {s.mean_ocr_confidence}" if s.ocr_pages else "")
+            + (
+                f", OCR on pages {s.ocr_pages}, mean confidence {s.mean_ocr_confidence}"
+                if s.ocr_pages
+                else ""
+            )
             + ")"
             for s in meta.sources
         ),
         "",
     ]
-    groups = [("Functional requirements", rs.functional), ("Non-functional requirements", rs.non_functional)]
+    groups = [
+        ("Functional requirements", rs.functional),
+        ("Non-functional requirements", rs.non_functional),
+    ]
     for heading, reqs in groups:
         lines += [f"## {heading}", ""]
         if not reqs:
@@ -81,7 +88,12 @@ def to_markdown(rs: RequirementSet, title: str = "Software Requirements") -> str
                 lines.append(f"- **{r.id}** `{w.code}`: {w.message}")
     else:
         lines.append("No warnings.")
-    lines += ["", "## Traceability matrix", "", "| Requirement | Document | Page | Chunk | Source quote |"]
+    lines += [
+        "",
+        "## Traceability matrix",
+        "",
+        "| Requirement | Document | Page | Chunk | Source quote |",
+    ]
     lines.append("|---|---|---|---|---|")
     for row in traceability_rows(rs):
         lines.append(
@@ -118,7 +130,9 @@ def write_csv(rs: RequirementSet, path: Path) -> Path:
 
 def write_traceability_csv(rs: RequirementSet, path: Path) -> Path:
     with path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=["requirement_id", "doc", "page", "chunk_id", "quote"])
+        writer = csv.DictWriter(
+            fh, fieldnames=["requirement_id", "doc", "page", "chunk_id", "quote"]
+        )
         writer.writeheader()
         writer.writerows(traceability_rows(rs))
     return path
@@ -145,7 +159,9 @@ def write_docx(rs: RequirementSet, path: Path, title: str = "Software Requiremen
         table = document.add_table(rows=1, cols=5)
         table.style = "Light Grid Accent 1"
         for cell, name in zip(
-            table.rows[0].cells, ["ID", "Priority", "Statement", "Acceptance criteria", "Lint"], strict=True
+            table.rows[0].cells,
+            ["ID", "Priority", "Statement", "Acceptance criteria", "Lint"],
+            strict=True,
         ):
             cell.text = name
         for r in reqs:
@@ -158,7 +174,9 @@ def write_docx(rs: RequirementSet, path: Path, title: str = "Software Requiremen
     document.add_heading("Traceability matrix", level=1)
     table = document.add_table(rows=1, cols=4)
     table.style = "Light Grid Accent 1"
-    for cell, name in zip(table.rows[0].cells, ["Requirement", "Document", "Page", "Quote"], strict=True):
+    for cell, name in zip(
+        table.rows[0].cells, ["Requirement", "Document", "Page", "Quote"], strict=True
+    ):
         cell.text = name
     for row in traceability_rows(rs):
         cells = table.add_row().cells
@@ -170,7 +188,10 @@ def write_docx(rs: RequirementSet, path: Path, title: str = "Software Requiremen
 
 
 def export(
-    rs: RequirementSet, out_dir: str | Path, formats: Iterable[str] = FORMATS, stem: str = "requirements"
+    rs: RequirementSet,
+    out_dir: str | Path,
+    formats: Iterable[str] = FORMATS,
+    stem: str = "requirements",
 ) -> list[Path]:
     """Write the requested formats to ``out_dir`` and return the written paths."""
     out = Path(out_dir)

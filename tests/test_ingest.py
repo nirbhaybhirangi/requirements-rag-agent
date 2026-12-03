@@ -22,7 +22,9 @@ class FakeOCR:
 
     def ocr_image(self, image):
         self.calls += 1
-        return OcrResult(text="Patients must be able to book online.", confidence=88.0, word_count=7)
+        return OcrResult(
+            text="Patients must be able to book online.", confidence=88.0, word_count=7
+        )
 
 
 def test_make_doc_id():

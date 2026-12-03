@@ -45,7 +45,10 @@ def main() -> None:
     gold = [json.loads(line) for line in GOLD.read_text(encoding="utf-8").splitlines() if line]
     results = {"threshold": args.threshold, "inputs": {}}
     totals = {"matched": 0, "predicted": 0, "gold": 0, "type_ok": 0}
-    print(f"{'input':28s} {'pred':>4s} {'gold':>4s} {'match':>5s} {'P':>6s} {'R':>6s} {'F1':>6s} {'type acc':>8s}")
+    print(
+        f"{'input':28s} {'pred':>4s} {'gold':>4s} {'match':>5s} "
+        f"{'P':>6s} {'R':>6s} {'F1':>6s} {'type acc':>8s}"
+    )
     for name, (doc, path) in INPUTS.items():
         if path.name.endswith("_scanned.pdf") and find_tesseract() is None:
             print(f"{name:28s} skipped (Tesseract not found)")
@@ -57,8 +60,16 @@ def main() -> None:
             [r.statement for r in predicted], [g["statement"] for g in doc_gold], args.threshold
         )
         type_ok = sum(predicted[i].type.value == doc_gold[j]["type"] for i, j, _ in match.matches)
-        unmatched_pred = [predicted[i].statement for i in range(len(predicted)) if i not in {m[0] for m in match.matches}]
-        missed = [doc_gold[j]["statement"] for j in range(len(doc_gold)) if j not in {m[1] for m in match.matches}]
+        unmatched_pred = [
+            predicted[i].statement
+            for i in range(len(predicted))
+            if i not in {m[0] for m in match.matches}
+        ]
+        missed = [
+            doc_gold[j]["statement"]
+            for j in range(len(doc_gold))
+            if j not in {m[1] for m in match.matches}
+        ]
         type_acc = type_ok / len(match.matches) if match.matches else 0.0
         results["inputs"][name] = {
             "predicted": match.n_predicted,

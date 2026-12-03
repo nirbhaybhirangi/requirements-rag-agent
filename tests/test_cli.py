@@ -1,8 +1,8 @@
 import json
 
+from conftest import SAMPLE_DIR
 from typer.testing import CliRunner
 
-from conftest import SAMPLE_DIR
 from reqrag.cli import app
 
 runner = CliRunner()

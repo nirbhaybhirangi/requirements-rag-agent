@@ -83,6 +83,8 @@ def load_documents(
         seen[doc.doc_id] = count + 1
         if count:
             doc.doc_id = f"{doc.doc_id}_{count + 1}"
-        logger.info("Loaded %s: %d page(s), OCR pages %s", doc.doc_id, len(doc.pages), doc.ocr_pages)
+        logger.info(
+            "Loaded %s: %d page(s), OCR pages %s", doc.doc_id, len(doc.pages), doc.ocr_pages
+        )
         documents.append(doc)
     return documents
