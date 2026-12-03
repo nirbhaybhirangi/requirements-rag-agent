@@ -1,0 +1,22 @@
+{
+  "source": "data/sample/synthetic_brief.pdf (text layer, extracted with pdfplumber)",
+  "scanned_copy": "data/sample/synthetic_brief_scanned.pdf",
+  "scan_dpi": 150,
+  "pages": [
+    {
+      "page": 1,
+      "angle": 2.0,
+      "text": "Clinic Appointment Portal - Project Brief\nSYNTHETIC SAMPLE - Northbrook Family Clinic is a fictional organisation.\n1. Background\nNorthbrook Family Clinic runs three outpatient rooms and currently takes bookings by phone. The\nfront desk keeps appointments in a paper register, which leads to double bookings and long\nphone queues on Monday mornings.\n2. Goals\nThe clinic wants to move booking online, reduce missed appointments and give doctors a clear\nview of their day.\n3. Functional Needs\n- Patients must be able to register an account using their mobile number and email address.\n- Patients must be able to book an appointment with a chosen doctor for an available time slot.\n- Patients should be able to cancel or reschedule an appointment up to 2 hours before it starts.\n- The system shall send an SMS reminder 24 hours before each appointment.\n- Receptionists need to be able to book appointments on behalf of patients who call the clinic.\n- Doctors want to see their daily schedule on a tablet.\n- The clinic manager would like a monthly report of no-shows per doctor, exported to CSV."
+    },
+    {
+      "page": 2,
+      "angle": -3.0,
+      "text": "4. Quality Expectations\nThe portal should be fast and user-friendly.\nSearch results for available slots must load within 2 seconds for 95% of requests. The system\nmust support at least 200 concurrent users during the Monday morning peak.\nAll patient data must be encrypted at rest and in transit. Staff accounts shall use two-factor\nauthentication.\nThe portal shall be available 99.5% of the time between 07:00 and 21:00.\nNightly backups should be kept for 30 days and restored as appropriate.\nThe booking pages must meet WCAG 2.1 AA accessibility guidelines.\nThe system must comply with applicable data protection regulations.\nFailed SMS deliveries shall be handled appropriately.\n5. Kick-off Meeting Notes (12 May 2026)\nAttendees: clinic manager, two receptionists, Dr. Rao, IT contractor.\n- The clinic manager explained that the paper register will be retired once the portal is live.\n- Receptionists said the current phone queue is the biggest complaint.\n- Dr. Rao asked about referral letters; the team agreed that patients should be able to upload PDF\nreferral letters up to 10 MB.\n- The IT contractor noted that the clinic has no in-house servers.\n- Online payment is out of scope for the first release.\n- Next meeting: 19 May 2026."
+    },
+    {
+      "page": 3,
+      "angle": 3.5,
+      "text": "6. Constraints and Open Questions\nThe budget for the first release is fixed.\nThe system will integrate with the existing SMS gateway provided by the clinic's telecom vendor.\nPatients' visit history must be retained for 7 years.\nIt is not yet decided whether doctors can override booked slots.\nOpen question: should reminders also go out by email?"
+    }
+  ]
+}

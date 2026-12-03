@@ -1,0 +1,26 @@
+SYNTHETIC SAMPLE TRANSCRIPT - all people and the clinic are fictional.
+Workshop: appointment portal follow-up, 19 May 2026
+
+Asha (Receptionist): Most of our calls are people asking to move their appointment. We need to be able to see all bookings for the day on one screen.
+
+Dr. Rao (Doctor): I would like to block out time slots for home visits.
+
+Meera (Clinic manager): The portal must send a confirmation email after every booking.
+
+Asha (Receptionist): Patients also want to join a waiting list when a doctor is fully booked.
+
+Vikram (IT contractor): The system should log every login attempt with a timestamp and IP address.
+
+Vikram (IT contractor): Sessions must time out after 15 minutes of inactivity.
+
+Meera (Clinic manager): It would be nice if it looked modern.
+
+Dr. Rao (Doctor): Can we print the day list?
+
+Meera (Clinic manager): Yes, doctors need to print the day list as a PDF.
+
+Asha (Receptionist): The waiting room screen is broken again.
+
+Vikram (IT contractor): I'll send the hosting quote by Friday.
+
+Meera (Clinic manager): The patient pages should support Hindi and English.
