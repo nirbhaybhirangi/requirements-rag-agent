@@ -37,6 +37,8 @@ class Chunk:
     char_start: int
     char_end: int
     section: str | None = None
+    source_method: str = "text"
+    ocr_confidence: float | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -112,7 +114,7 @@ def _make_piece(block: _Block, start: int, end: int) -> _Block:
     return _Block(block.start + start, block.start + start + len(stripped), stripped, False)
 
 
-def chunk_document(document: Document, max_chars: int = 900, overlap_chars: int = 250) -> list[Chunk]:
+def chunk_document(document: Document, max_chars: int = 600, overlap_chars: int = 150) -> list[Chunk]:
     """Chunk every page of ``document``. Chunk ids are ``<doc_id>-p<page>-c<n>``."""
     if max_chars < 100:
         raise ValueError("max_chars must be at least 100")
@@ -147,6 +149,8 @@ def chunk_document(document: Document, max_chars: int = 900, overlap_chars: int 
                     char_start=start,
                     char_end=end,
                     section=current_section,
+                    source_method=page.method,
+                    ocr_confidence=page.ocr_confidence,
                 )
             )
 
@@ -179,7 +183,7 @@ def chunk_document(document: Document, max_chars: int = 900, overlap_chars: int 
 
 
 def chunk_documents(
-    documents: Iterable[Document], max_chars: int = 900, overlap_chars: int = 250
+    documents: Iterable[Document], max_chars: int = 600, overlap_chars: int = 150
 ) -> list[Chunk]:
     out: list[Chunk] = []
     for document in documents:
