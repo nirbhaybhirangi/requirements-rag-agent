@@ -1,0 +1,26 @@
+{
+  "queries": 22,
+  "chunks": 17,
+  "systems": {
+    "BM25": {
+      "recall@5": 0.909,
+      "mrr": 0.785
+    },
+    "HashingEmbedder (dense)": {
+      "recall@5": 0.955,
+      "mrr": 0.72
+    },
+    "Hybrid: Hashing + BM25 (RRF)": {
+      "recall@5": 0.955,
+      "mrr": 0.782
+    },
+    "MiniLM-L6-v2 (dense)": {
+      "recall@5": 0.955,
+      "mrr": 0.854
+    },
+    "Hybrid: MiniLM + BM25 (RRF)": {
+      "recall@5": 0.955,
+      "mrr": 0.881
+    }
+  }
+}

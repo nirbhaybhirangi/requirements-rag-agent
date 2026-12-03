@@ -1,0 +1,29 @@
+{"doc": "brief", "type": "functional", "category": "other", "statement": "The system shall allow patients to register an account using their mobile number and email address."}
+{"doc": "brief", "type": "functional", "category": "other", "statement": "The system shall allow patients to book an appointment with a chosen doctor for an available time slot."}
+{"doc": "brief", "type": "functional", "category": "other", "statement": "The system shall allow patients to cancel or reschedule an appointment up to 2 hours before it starts."}
+{"doc": "brief", "type": "functional", "category": "interface", "statement": "The system shall send an SMS reminder 24 hours before each appointment."}
+{"doc": "brief", "type": "functional", "category": "other", "statement": "The system shall allow receptionists to book appointments on behalf of patients who call the clinic."}
+{"doc": "brief", "type": "functional", "category": "other", "statement": "The system shall show doctors their daily schedule on a tablet."}
+{"doc": "brief", "type": "functional", "category": "data", "statement": "The system shall produce a monthly report of no-shows per doctor for the clinic manager, exportable to CSV."}
+{"doc": "brief", "type": "functional", "category": "data", "statement": "The system shall let patients upload PDF referral letters of up to 10 MB."}
+{"doc": "brief", "type": "functional", "category": "interface", "statement": "The system shall integrate with the clinic's existing SMS gateway."}
+{"doc": "brief", "type": "non_functional", "category": "usability", "statement": "The system shall be fast and user-friendly."}
+{"doc": "brief", "type": "non_functional", "category": "performance", "statement": "The system shall return available-slot search results within 2 seconds for 95% of requests."}
+{"doc": "brief", "type": "non_functional", "category": "performance", "statement": "The system shall support at least 200 concurrent users during the Monday morning peak."}
+{"doc": "brief", "type": "non_functional", "category": "security", "statement": "The system shall encrypt all patient data at rest and in transit."}
+{"doc": "brief", "type": "non_functional", "category": "security", "statement": "The system shall require two-factor authentication for staff accounts."}
+{"doc": "brief", "type": "non_functional", "category": "availability", "statement": "The system shall be available 99.5% of the time between 07:00 and 21:00."}
+{"doc": "brief", "type": "non_functional", "category": "reliability", "statement": "The system shall keep nightly backups for 30 days and support restoring them."}
+{"doc": "brief", "type": "non_functional", "category": "usability", "statement": "The booking pages shall meet WCAG 2.1 AA accessibility guidelines."}
+{"doc": "brief", "type": "non_functional", "category": "compliance", "statement": "The system shall comply with applicable data protection regulations."}
+{"doc": "brief", "type": "non_functional", "category": "reliability", "statement": "The system shall handle failed SMS deliveries."}
+{"doc": "brief", "type": "non_functional", "category": "compliance", "statement": "The system shall retain patients' visit history for 7 years."}
+{"doc": "transcript", "type": "functional", "category": "other", "statement": "The system shall show receptionists all bookings for the day on one screen."}
+{"doc": "transcript", "type": "functional", "category": "other", "statement": "The system shall allow doctors to block out time slots for home visits."}
+{"doc": "transcript", "type": "functional", "category": "interface", "statement": "The system shall send a confirmation email after every booking."}
+{"doc": "transcript", "type": "functional", "category": "other", "statement": "The system shall let patients join a waiting list when a doctor is fully booked."}
+{"doc": "transcript", "type": "non_functional", "category": "security", "statement": "The system shall log every login attempt with a timestamp and IP address."}
+{"doc": "transcript", "type": "non_functional", "category": "security", "statement": "The system shall end sessions after 15 minutes of inactivity."}
+{"doc": "transcript", "type": "non_functional", "category": "usability", "statement": "The system shall have a modern look."}
+{"doc": "transcript", "type": "functional", "category": "other", "statement": "The system shall let doctors print the day list as a PDF."}
+{"doc": "transcript", "type": "non_functional", "category": "usability", "statement": "The patient pages shall support Hindi and English."}

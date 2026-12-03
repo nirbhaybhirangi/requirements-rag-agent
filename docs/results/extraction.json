@@ -1,0 +1,56 @@
+{
+  "threshold": 70.0,
+  "inputs": {
+    "brief (digital PDF)": {
+      "predicted": 20,
+      "gold": 20,
+      "matched": 18,
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9,
+      "type_accuracy_on_matches": 1.0,
+      "false_positives": [
+        "The system shall ensure that nightly backups are kept for 30 days and restored as appropriate.",
+        "The system shall ensure that failed SMS deliveries are handled appropriately."
+      ],
+      "missed": [
+        "The system shall keep nightly backups for 30 days and support restoring them.",
+        "The system shall handle failed SMS deliveries."
+      ]
+    },
+    "brief (scanned PDF, OCR)": {
+      "predicted": 20,
+      "gold": 20,
+      "matched": 18,
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9,
+      "type_accuracy_on_matches": 1.0,
+      "false_positives": [
+        "The system shall ensure that nightly backups are kept for 30 days and restored as appropriate.",
+        "The system shall ensure that failed SMS deliveries are handled appropriately."
+      ],
+      "missed": [
+        "The system shall keep nightly backups for 30 days and support restoring them.",
+        "The system shall handle failed SMS deliveries."
+      ]
+    },
+    "transcript (txt)": {
+      "predicted": 9,
+      "gold": 9,
+      "matched": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "type_accuracy_on_matches": 1.0,
+      "false_positives": [],
+      "missed": []
+    }
+  },
+  "pooled_digital_brief_and_transcript": {
+    "precision": 0.931,
+    "recall": 0.931,
+    "f1": 0.931,
+    "type_accuracy_on_matches": 1.0
+  }
+}

@@ -1,0 +1,22 @@
+{"query": "How long before a visit are patients reminded by text message?", "answer_contains": ["SMS reminder 24 hours"]}
+{"query": "Can people cancel their booking, and until when?", "answer_contains": ["cancel or reschedule an appointment"]}
+{"query": "What do patients need to sign up for an account?", "answer_contains": ["register an account"]}
+{"query": "Can the front desk make bookings for callers?", "answer_contains": ["on behalf of patients"]}
+{"query": "What report does the manager expect each month?", "answer_contains": ["monthly report of no-shows"]}
+{"query": "How quickly must slot search respond?", "answer_contains": ["within 2 seconds"]}
+{"query": "How many simultaneous users at peak time?", "answer_contains": ["200 concurrent users"]}
+{"query": "Is patient information encrypted?", "answer_contains": ["encrypted at rest"]}
+{"query": "Do staff logins need a second factor?", "answer_contains": ["two-factor"]}
+{"query": "What uptime target was agreed?", "answer_contains": ["99.5%"]}
+{"query": "How long are backups kept?", "answer_contains": ["Nightly backups"]}
+{"query": "Which accessibility standard applies?", "answer_contains": ["WCAG 2.1"]}
+{"query": "Can patients attach referral documents?", "answer_contains": ["referral letters up to 10 MB"]}
+{"query": "Is online payment part of the first release?", "answer_contains": ["Online payment is out of scope"]}
+{"query": "Which messaging provider will the system connect to?", "answer_contains": ["existing SMS gateway"]}
+{"query": "How long must visit records be stored?", "answer_contains": ["retained for 7 years"]}
+{"query": "What happens when a doctor has no free slots left?", "answer_contains": ["waiting list"]}
+{"query": "Do patients get an email after booking?", "answer_contains": ["confirmation email"]}
+{"query": "When are inactive users logged out?", "answer_contains": ["time out after 15 minutes"]}
+{"query": "Are login attempts recorded?", "answer_contains": ["log every login attempt"]}
+{"query": "Which languages should the patient pages offer?", "answer_contains": ["Hindi and English"]}
+{"query": "Can doctors reserve time for home visits?", "answer_contains": ["home visits"]}
