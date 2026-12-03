@@ -82,7 +82,7 @@ FR-008 comes from the meeting-notes sentence "Dr. Rao asked about referral lette
 ```bash
 # Build a searchable index (saved to .reqrag/ by default)
 reqrag ingest data/sample --index-dir .reqrag
-reqrag search "how long until an idle session is logged out?" --top-k 3
+reqrag search "when do sessions time out?" --top-k 3   # --mode dense|bm25|hybrid
 
 # Extract requirements; --format accepts any of md,csv,json,docx
 reqrag generate data/sample --provider heuristic --out out/ --format md,csv,json,docx
